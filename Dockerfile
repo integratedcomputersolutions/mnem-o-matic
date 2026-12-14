@@ -26,7 +26,7 @@ ARG EMBED_MODEL=arctic-embed-xs
 # Produces the Vite bundle the Python package ships. Node never reaches a
 # runtime image. Package manifests are copied first so `npm ci` caches
 # across edits to the UI sources.
-FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:be979e5523c76fa4d5ca4ebd3099078f220aa47ec39c48ad5b5df9314debd6eb AS web-builder
+FROM --platform=$BUILDPLATFORM node:22-bookworm-slim@sha256:bb1bfa8eeb0ecbb463fc52f1b689d147b73f53cc57ab6cf0d22eb27504e27070 AS web-builder
 
 WORKDIR /app/web
 COPY web/package.json web/package-lock.json ./
@@ -38,7 +38,7 @@ RUN npm run build
 # Shared setup for the Python builders: system tools, source code, and the
 # install script both builders run.
 
-FROM python:3.11-slim@sha256:b7a9e5f6a93d6d4a31f129bbd4bdee69efccb6ded0fb230d78aafaf37af98377 AS builder-base
+FROM python:3.11-slim@sha256:7032841967d07aa3353905945dc186901c89b6b319c61425f4439f677a4a8a34 AS builder-base
 
 WORKDIR /app
 
